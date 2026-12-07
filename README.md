@@ -39,3 +39,16 @@ StorageClass：
 | powerstore-sc | csi-powerstore.dellemc.com | WaitForFirstConsumer | 支持 |
 | powerstore-sc-immediate | csi-powerstore.dellemc.com | Immediate | 支持 |
 | hostpath-csi-local | kubevirt.io.hostpath-provisioner | WaitForFirstConsumer | 不支持 |
+
+
+# IO Performance test
+```
+fio --name=jitter_test --filename=/dev/vdc --size=10G \
+    --ioengine=libaio --direct=1 --rw=randrw --rwmixread=70 --bs=4k \
+    --iodepth=32 --numjobs=4 --runtime=60 --time_based --group_reporting \
+    --log_avg_msec=10000 \
+    --write_bw_log=storage_perf \
+    --write_iops_log=storage_perf \
+    --write_lat_log=storage_perf \
+    --status-interval=10
+```    
